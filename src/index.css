@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "VT323", monospace;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-magenta-400: #e879f9;
+  --color-magenta-500: #d946ef;
+}
+
+body {
+  background-color: #050505;
+  color: #00ffff;
+  font-family: "VT323", monospace;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Scanlines */
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 50;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+.glitch-text::before, .glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff00ff;
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -2px 0 #00ffff;
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(14px, 9999px, 12px, 0); }
+  20% { clip: rect(85px, 9999px, 90px, 0); }
+  40% { clip: rect(12px, 9999px, 45px, 0); }
+  60% { clip: rect(76px, 9999px, 23px, 0); }
+  80% { clip: rect(23px, 9999px, 89px, 0); }
+  100% { clip: rect(54px, 9999px, 12px, 0); }
+}
+@keyframes glitch-anim-2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); }
+  20% { clip: rect(3px, 9999px, 24px, 0); }
+  40% { clip: rect(45px, 9999px, 76px, 0); }
+  60% { clip: rect(23px, 9999px, 12px, 0); }
+  80% { clip: rect(89px, 9999px, 54px, 0); }
+  100% { clip: rect(12px, 9999px, 85px, 0); }
+}
+
+.glitch-box {
+  position: relative;
+  animation: box-jitter 4s infinite;
+}
+.glitch-box::before, .glitch-box::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+.glitch-box::before {
+  border: 2px solid #ff00ff;
+  clip: rect(10px, 9999px, 30px, 0);
+  transform: translate(-3px, 1px);
+  animation: glitch-anim-2 2s infinite linear alternate-reverse;
+}
+.glitch-box::after {
+  border: 2px solid #00ffff;
+  clip: rect(50px, 9999px, 80px, 0);
+  transform: translate(3px, -1px);
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes box-jitter {
+  0%, 9% { transform: translate(0, 0) skew(0deg); }
+  10% { transform: translate(-2px, 1px) skew(-1deg); }
+  11% { transform: translate(2px, -1px) skew(1deg); }
+  12%, 49% { transform: translate(0, 0) skew(0deg); }
+  50% { transform: translate(1px, 2px) skew(2deg); }
+  51% { transform: translate(-1px, -2px) skew(-2deg); }
+  52%, 100% { transform: translate(0, 0) skew(0deg); }
+}
+
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+}
+@keyframes flicker {
+  0% { opacity: 0.98; }
+  50% { opacity: 0.92; }
+  100% { opacity: 0.98; }
+}
+
+.neon-border-cyan {
+  box-shadow: 0 0 5px #00ffff, inset 0 0 5px #00ffff;
+  border: 1px solid #00ffff;
+}
+.neon-border-magenta {
+  box-shadow: 0 0 5px #ff00ff, inset 0 0 5px #ff00ff;
+  border: 1px solid #ff00ff;
+}
+.neon-text-cyan {
+  text-shadow: 0 0 5px #00ffff;
+}
+.neon-text-magenta {
+  text-shadow: 0 0 5px #ff00ff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+  border-left: 1px solid #ff00ff;
+}
+::-webkit-scrollbar-thumb {
+  background: #00ffff;
+}
